@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SuperGrid</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+    <div id="app">
+        <header class="topbar">
+            <span class="logo">SuperGrid</span>
+            <span class="tagline">Freeform video / photo collages</span>
+        </header>
+
+        <p class="hint">Select your layers in the comp, pick a layout, then
+            <b>Create Collage</b>. Drag the <code>SG_*</code> handles in the viewer to reshape.</p>
+
+        <!-- LAYOUT -->
+        <section class="panel">
+            <button class="section-head" data-toggle="sec-layout">Layout</button>
+            <div class="section-body" id="sec-layout">
+                <div id="presetGrid" class="preset-grid"><!-- thumbnails injected --></div>
+                <div class="row custom-row" id="customRow" hidden>
+                    <label>Rows <input type="number" id="rows" min="1" max="12" value="2" /></label>
+                    <label>Cols <input type="number" id="cols" min="1" max="12" value="2" /></label>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="panel">
+            <button class="section-head" data-toggle="sec-appearance">Appearance</button>
+            <div class="section-body" id="sec-appearance">
+                <div class="row">
+                    <label>Gap / inset px <input type="number" id="inset" value="16" data-ctrl="Cell Inset px" /></label>
+                </div>
+                <div class="row">
+                    <label>Corner radius px <input type="number" id="radius" value="24" data-ctrl="Corner Radius px" /></label>
+                </div>
+                <div class="row">
+                    <label>Organic warp px <input type="number" id="organic" value="0" /></label>
+                </div>
+                <div class="row checks">
+                    <label><input type="checkbox" id="fillCrop" checked /> Fill / crop</label>
+                    <label><input type="checkbox" id="showWires" checked /> Mesh guides</label>
+                </div>
+
+                <hr />
+                <div class="row checks">
+                    <label><input type="checkbox" id="borders" /> Borders</label>
+                </div>
+                <div class="row sub" data-enabledby="borders">
+                    <label>Width px <input type="number" id="borderWidth" value="6" data-ctrl="Border Width px" /></label>
+                    <label>Color <input type="color" id="borderColor" value="#ffffff" data-ctrl-color="Border Color" /></label>
+                </div>
+
+                <hr />
+                <div class="row checks">
+                    <label><input type="checkbox" id="shadowOn" data-ctrl-check="Shadow On" /> Drop shadow</label>
+                </div>
+                <div class="row sub" data-enabledby="shadowOn">
+                    <label>Distance <input type="number" id="shadowDistance" value="10" data-ctrl="Shadow Distance" /></label>
+                    <label>Softness <input type="number" id="shadowSoftness" value="20" data-ctrl="Shadow Softness" /></label>
+                </div>
+                <div class="row sub" data-enabledby="shadowOn">
+                    <label>Opacity % <input type="number" id="shadowOpacity" value="50" data-ctrl="Shadow Opacity %" /></label>
+                    <label>Color <input type="color" id="shadowColor" value="#000000" data-ctrl-color="Shadow Color" /></label>
+                </div>
+
+                <hr />
+                <div class="row checks">
+                    <label><input type="checkbox" id="background" /> Background fill</label>
+                    <label class="sub" data-enabledby="background">Color <input type="color" id="bgColor" value="#000000" data-ctrl-color="Background Color" /></label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATION -->
+        <section class="panel">
+            <button class="section-head" data-toggle="sec-anim">Animation</button>
+            <div class="section-body" id="sec-anim">
+                <div class="row">
+                    <label>Type
+                        <select id="animType">
+                            <option value="0">None</option>
+                            <option value="1">Slide in</option>
+                            <option value="2">Scale in</option>
+                            <option value="3">Fade + scale</option>
+                            <option value="4">Slide + fade</option>
+                        </select>
+                    </label>
+                    <label>Direction
+                        <select id="direction">
+                            <option value="0">Up</option>
+                            <option value="1" selected>Down</option>
+                            <option value="2">Left</option>
+                            <option value="3">Right</option>
+                            <option value="4">Center</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="row">
+                    <label>Stagger % <input type="number" id="stagger" value="15" data-ctrl="Stagger %" /></label>
+                    <label>Ease
+                        <select id="ease">
+                            <option value="0">Linear</option>
+                            <option value="1" selected>Smooth</option>
+                            <option value="2">Overshoot</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="row">
+                    <label>Duration (frames) <input type="number" id="animFrames" value="30" /></label>
+                </div>
+                <div class="row btns">
+                    <button id="addAnim" class="btn">Add build-in</button>
+                    <button id="removeAnim" class="btn ghost">Remove</button>
+                </div>
+                <div class="row">
+                    <label class="scrub">Animate %
+                        <input type="range" id="animScrub" min="0" max="100" value="100" data-ctrl="Animate %" />
+                        <span id="animScrubVal">100</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENT -->
+        <section class="panel">
+            <button class="section-head" data-toggle="sec-content">Content</button>
+            <div class="section-body" id="sec-content">
+                <div class="row btns">
+                    <button id="refreshAssign" class="btn ghost">Refresh list</button>
+                </div>
+                <ul id="assignList" class="assign-list"><li class="empty">No collage yet.</li></ul>
+                <div class="row swap-row">
+                    <label>Swap cell <input type="number" id="swapA" min="0" value="0" /></label>
+                    <label>with <input type="number" id="swapB" min="0" value="1" /></label>
+                    <button id="swapBtn" class="btn">Swap</button>
+                </div>
+                <div class="row swap-row">
+                    <button id="assignSelBtn" class="btn ghost">Assign selected layer → cell</button>
+                    <input type="number" id="assignIdx" min="0" value="0" />
+                </div>
+            </div>
+        </section>
+
+        <!-- HANDLES -->
+        <section class="panel">
+            <button class="section-head" data-toggle="sec-handles">Handles</button>
+            <div class="section-body" id="sec-handles">
+                <div class="row btns">
+                    <button class="btn ghost" data-sel="SG_selectAllHandles">All handles</button>
+                    <button class="btn ghost" data-sel="SG_selectCorners">Corners</button>
+                </div>
+                <div class="row btns">
+                    <button class="btn ghost" data-sel="SG_selectNextVerticalEdge">Next vertical edge</button>
+                    <button class="btn ghost" data-sel="SG_selectNextHorizontalEdge">Next horizontal edge</button>
+                </div>
+                <div class="row btns">
+                    <button class="btn ghost" data-sel="SG_selectNextCellCorners">Next cell corners</button>
+                    <button class="btn ghost" data-sel="SG_selectContentLayers">Collage layers</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="create-bar">
+            <button id="createBtn" class="btn primary">Create Collage</button>
+        </div>
+        <p id="status" class="status"></p>
+    </div>
+
+    <script src="./js/CSInterface.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
