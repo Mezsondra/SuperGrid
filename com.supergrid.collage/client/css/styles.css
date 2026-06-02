@@ -1,0 +1,95 @@
+:root {
+    --bg: #232323;
+    --panel: #2b2b2b;
+    --panel-2: #323232;
+    --line: #3c3c3c;
+    --text: #d4d4d4;
+    --text-dim: #9a9a9a;
+    --accent: #2d8cf0;
+    --accent-2: #1f6fc4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+}
+
+#app { padding: 8px 10px 64px; }
+
+.topbar { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.logo { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+.tagline { color: var(--text-dim); font-size: 11px; }
+
+.hint { color: var(--text-dim); line-height: 1.45; margin: 0 0 10px; }
+.hint code { background: var(--panel-2); padding: 1px 4px; border-radius: 3px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+
+.section-head {
+    width: 100%; text-align: left; background: var(--panel-2); color: var(--text);
+    border: none; border-bottom: 1px solid var(--line);
+    padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.section-head:hover { background: #3a3a3a; }
+.section-head::before { content: "▾ "; color: var(--text-dim); }
+.section-head.collapsed::before { content: "▸ "; }
+
+.section-body { padding: 8px 10px; }
+.section-body.collapsed { display: none; }
+
+.row { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.row label { display: flex; align-items: center; gap: 6px; color: var(--text); }
+.row.checks label { gap: 4px; }
+.row.sub { padding-left: 4px; }
+.row.sub[data-enabledby].disabled { opacity: 0.4; pointer-events: none; }
+
+input[type="number"], select {
+    background: #1d1d1d; color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 3px 6px; width: 64px;
+}
+select { width: auto; }
+input[type="color"] { width: 28px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: #1d1d1d; }
+input[type="range"] { width: 150px; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 8px 0; }
+
+.btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12px;
+}
+.btn:hover { background: #404040; }
+.btn.ghost { background: transparent; }
+.btn.primary { background: var(--accent); border-color: var(--accent-2); color: #fff; font-weight: 600; width: 100%; padding: 10px; }
+.btn.primary:hover { background: var(--accent-2); }
+.row.btns { gap: 6px; }
+.row.btns .btn { flex: 1; }
+
+/* preset thumbnails */
+.preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.preset-cell { background: #1d1d1d; border: 1px solid var(--line); border-radius: 5px; padding: 4px; cursor: pointer; text-align: center; }
+.preset-cell:hover { border-color: var(--accent); }
+.preset-cell.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.preset-cell canvas { display: block; width: 100%; height: auto; border-radius: 3px; background: #111; }
+.preset-cell .pname { display: block; margin-top: 3px; font-size: 10px; color: var(--text-dim); line-height: 1.2; }
+
+.custom-row { margin-top: 8px; }
+
+.assign-list { list-style: none; margin: 6px 0; padding: 0; max-height: 160px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }
+.assign-list li { display: flex; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.assign-list li:last-child { border-bottom: none; }
+.assign-list li .cellnum { color: var(--accent); font-weight: 600; }
+.assign-list li.empty { color: var(--text-dim); justify-content: center; }
+
+.scrub { width: 100%; }
+.scrub input[type="range"] { flex: 1; }
+
+.create-bar { position: fixed; left: 0; right: 0; bottom: 22px; padding: 8px 10px; background: var(--bg); border-top: 1px solid var(--line); }
+.status { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 3px 10px; font-size: 11px; color: var(--text-dim); background: var(--bg); min-height: 18px; }
+.status.error { color: #ff7a7a; }
+.status.ok { color: #7ad17a; }
